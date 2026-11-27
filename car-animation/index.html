@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Машинка на CSS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(#9edcf4 0 62%, #b7d99a 62% 76%, #e8e4d8 76%);
+      font-family: Arial, sans-serif;
+    }
+    .sun {
+      position: absolute;
+      top: 55px;
+      right: 12%;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: #ffe27a;
+      box-shadow: 0 0 35px #ffe27a88;
+    }
+    .cloud {
+      position: absolute;
+      top: 115px;
+      left: 18%;
+      width: 105px;
+      height: 28px;
+      border-radius: 30px;
+      background: #fff;
+      box-shadow: 22px -17px 0 -3px #fff, 48px -5px 0 -1px #fff;
+      opacity: .9;
+    }
+    .road {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24%;
+      background: #555b61;
+      border-top: 7px solid #858b8e;
+    }
+    .road::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      border-top: 5px dashed #fff2bd;
+    }
+    .car {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      bottom: calc(12% + 17px);
+      width: 200px;
+      height: 90px;
+      animation: drive 4s ease-out .4s both;
+    }
+    .body {
+      position: absolute;
+      left: 5px;
+      bottom: 13px;
+      width: 190px;
+      height: 43px;
+      border-radius: 17px 25px 9px 10px;
+      background: #e84c3d;
+      border-bottom: 7px solid #b72f28;
+    }
+    .roof {
+      position: absolute;
+      left: 48px;
+      bottom: 52px;
+      width: 105px;
+      height: 38px;
+      background: #e84c3d;
+      clip-path: polygon(18% 0, 78% 0, 100% 100%, 0 100%);
+    }
+    .window {
+      position: absolute;
+      left: 62px;
+      bottom: 57px;
+      width: 78px;
+      height: 27px;
+      background: #bceafa;
+      clip-path: polygon(15% 0, 73% 0, 100% 100%, 0 100%);
+    }
+    .wheel {
+      position: absolute;
+      bottom: 0;
+      width: 39px;
+      height: 39px;
+      border: 7px solid #20252a;
+      border-radius: 50%;
+      background: #cbd1d4;
+      box-shadow: inset 0 0 0 4px #747d83;
+    }
+    .wheel.front { right: 22px; }
+    .wheel.back { left: 27px; }
+    .light {
+      position: absolute;
+      right: 5px;
+      bottom: 29px;
+      width: 9px;
+      height: 13px;
+      border-radius: 3px;
+      background: #ffe58a;
+    }
+    @keyframes drive {
+      from { transform: translateX(-200px); }
+      to { transform: translateX(calc(100vw - 250px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .car { animation-duration: .01ms; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="cloud"></div>
+  <div class="road"></div>
+  <div class="car">
+    <div class="body"></div>
+    <div class="roof"></div>
+    <div class="window"></div>
+    <div class="light"></div>
+    <div class="wheel back"></div>
+    <div class="wheel front"></div>
+  </div>
+</body>
+</html>
